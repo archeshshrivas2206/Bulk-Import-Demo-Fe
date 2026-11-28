@@ -30,7 +30,8 @@ export const DEFAULT_API_SETTINGS: ApiSettings = {
     'Ip':                  '127.0.0.1',
     'X-Platform':          'windows',
     'X-Session-Key':       'example@123',
-    'X-API-TOKEN':         '',
+    'X-API-TOKEN':         'dummy',
+    'User-Agent':          'BulkImportDemo/1.0',
   }, null, 2),
 };
 
