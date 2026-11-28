@@ -7,13 +7,12 @@ export const ENDPOINTS = {
   getImportModules:    '/api/importModule/getImportModule/',
   downloadTemplate:    '/api/downloadTemplate/getDownloadTemplate/',
   uploadFile:          '/api/importUpload/uploadFile/',
-  // Job-scoped paths — jobId is interpolated in client.ts, not here
+  // Job-scoped paths — jobId is interpolated in client.ts
   // Pattern: /api/importJob/{jobId}/{action}/
   jobStatus:           'jobStatus/',
   jobRows:             'jobRows/',
   commitJob:           'commitJob/',
   cancelJob:           'cancelJob/',
-  getJobList:          '/api/importJob/getJobList/',   // confirm this URL exists on your backend
   downloadErrorReport: 'downloadErrorReport/',
 } as const;
 
@@ -26,7 +25,7 @@ export const DEFAULT_API_SETTINGS: ApiSettings = {
   apiPrefix: '',   // prefix is now baked into each path above — do not add /api here
   customHeadersJson: JSON.stringify({
     'Email-Address':       'archesh@gmail.com',
-    'Session-Id':          'Rc8PnZrBvmoHkPAK68OU6ixn+e5pYXc4UGMkEO81mIHMYezdZYaW2s7lrRdKpqJ8zGHs3WWGltrO5a0XSqaifA==',
+    'Session-Id':          'Rc8PnZrBvmoHkPAK68OU6i0BQtU+1QVb3qLIwb/8pjzMYezdZYaW2s7lrRdKpqJ8zGHs3WWGltrO5a0XSqaifA==',
     'Business-Identifier': 'importtest7m5kPRFTua',
     'Ip':                  '127.0.0.1',
     'X-Platform':          'windows',

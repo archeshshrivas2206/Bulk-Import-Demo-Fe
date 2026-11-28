@@ -178,13 +178,10 @@ export function createLiveBulkImportApi(settings: ApiSettings): BulkImportApi {
       );
     },
 
-    // GET /api/importJob/getJobList/   (not confirmed — adjust if your URL differs)
-    async getJobList(params) {
-      const result = await requestJson<JobListItem[] | { jobs: JobListItem[] }>(
-        staticUrl(ENDPOINTS.getJobList),
-        { method: 'GET', isJson: false, ...(params ? { body: JSON.stringify(params) } : {}) },
-      );
-      return Array.isArray(result) ? result : result.jobs ?? [];
+    // getJobList — no dedicated endpoint; returns empty so the history panel
+    // stays blank. Use getJobStatus with a known jobId to inspect a specific job.
+    async getJobList(_params) {
+      return [] as JobListItem[];
     },
 
     // GET /api/importJob/{jobId}/downloadErrorReport/
