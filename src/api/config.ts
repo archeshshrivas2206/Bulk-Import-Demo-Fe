@@ -3,21 +3,21 @@ import type { ApiSettings } from '../types/import';
 const STORAGE_KEY = 'bulk_import_api_settings_v1';
 
 export const ENDPOINTS = {
-  getImportModules: '/getImportModules/',
-  downloadTemplate: '/downloadTemplate/',
-  uploadFile: '/uploadFile/',
-  getJobStatus: '/getJobStatus/',
-  getJobRows: '/getJobRows/',
-  commitJob: '/commitJob/',
-  cancelJob: '/cancelJob/',
-  getJobList: '/getJobList/',
-  downloadErrorReport: '/downloadErrorReport/',
+  getImportModules:    '/importModule/getImportModule/',
+  downloadTemplate:    '/downloadTemplate/getTemplate/',
+  uploadFile:          '/importUpload/uploadFile/',
+  getJobStatus:        '/importJob/getJobStatus/',
+  getJobRows:          '/importJob/getJobRows/',
+  commitJob:           '/importJob/commitJob/',
+  cancelJob:           '/importJob/cancelJob/',
+  getJobList:          '/importJob/getJobList/',
+  downloadErrorReport: '/importJob/downloadErrorReport/',
 } as const;
 
 export const DEFAULT_API_SETTINGS: ApiSettings = {
   mode: (import.meta.env.VITE_DEFAULT_API_MODE === 'live' ? 'live' : 'mock'),
-  baseUrl: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000',
-  apiPrefix: '/api/import',
+  baseUrl: import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000',
+  apiPrefix: '/api',
   customHeadersJson: '{}',
 };
 
