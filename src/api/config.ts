@@ -3,22 +3,36 @@ import type { ApiSettings } from '../types/import';
 const STORAGE_KEY = 'bulk_import_api_settings_v1';
 
 export const ENDPOINTS = {
+  // Static paths — no job ID in URL
   getImportModules:    '/importModule/getImportModule/',
-  downloadTemplate:    '/downloadTemplate/getTemplate/',
+  downloadTemplate:    '/downloadTemplate/getDownloadTemplate/',
   uploadFile:          '/importUpload/uploadFile/',
-  getJobStatus:        '/importJob/getJobStatus/',
-  getJobRows:          '/importJob/getJobRows/',
-  commitJob:           '/importJob/commitJob/',
-  cancelJob:           '/importJob/cancelJob/',
+  // Job-scoped paths — jobId is interpolated in client.ts, not here
+  // Pattern: /importJob/{jobId}/{action}/
+  jobStatus:           'jobStatus/',
+  jobRows:             'jobRows/',
+  commitJob:           'commitJob/',
+  cancelJob:           'cancelJob/',
   getJobList:          '/importJob/getJobList/',
-  downloadErrorReport: '/importJob/downloadErrorReport/',
+  downloadErrorReport: 'downloadErrorReport/',
 } as const;
+
+// Base for all job-scoped URLs: /api/importJob/{jobId}/
+export const JOB_BASE_PATH = '/importJob/';
 
 export const DEFAULT_API_SETTINGS: ApiSettings = {
   mode: (import.meta.env.VITE_DEFAULT_API_MODE === 'live' ? 'live' : 'mock'),
   baseUrl: import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000',
   apiPrefix: '/api',
-  customHeadersJson: '{}',
+  customHeadersJson: JSON.stringify({
+    'Email-Address':       'archesh@gmail.com',
+    'Session-Id':          'Rc8PnZrBvmoHkPAK68OU6ixn+e5pYXc4UGMkEO81mIHMYezdZYaW2s7lrRdKpqJ8zGHs3WWGltrO5a0XSqaifA==',
+    'Business-Identifier': 'importtest7m5kPRFTua',
+    'Ip':                  '127.0.0.1',
+    'X-Platform':          'windows',
+    'X-Session-Key':       'example@123',
+    'X-API-TOKEN':         '',
+  }, null, 2),
 };
 
 export function loadApiSettings(): ApiSettings {
